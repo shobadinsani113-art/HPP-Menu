@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HPP Menu — Krama Coffee</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.4.0/dist/tabler-icons.min.css" rel="stylesheet" />
+</head>
+<body>
+<div class="app">
+
+  <!-- ── HEADER ── -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">☕</div>
+      <div class="logo-wordmark">
+        <h1>Krama Coffee</h1>
+        <div class="tagline">Sistem Harga Pokok Produksi &amp; Harga Jual</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="btn btn-outline" id="addItemBtn">
+        <i class="ti ti-plus"></i> Tambah Item
+      </button>
+      <button class="btn btn-primary" id="exportPDFBtn">
+        <i class="ti ti-file-type-pdf"></i> Export PDF
+      </button>
+      <button class="btn btn-ghost btn-icon" id="darkBtn" title="Toggle dark mode">
+        <i class="ti ti-moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── SUMMARY STRIP ── -->
+  <div class="summary-strip" id="summaryCards"></div>
+
+  <!-- ── CATEGORY NAV ── -->
+  <nav class="cat-nav" id="catNav"></nav>
+
+  <!-- ── MENU CARDS ── -->
+  <div id="menuWrap"></div>
+
+</div><!-- /.app -->
+
+<!-- ── MODAL ── -->
+<div class="modal-overlay" id="modalOverlay" style="display:none">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">Tambah Menu</h2>
+      <div class="modal-sub">Lengkapi bahan-bahan untuk hitung HPP otomatis</div>
+      <button class="modal-close" id="modalClose" aria-label="Tutup">
+        <i class="ti ti-x"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>Nama Menu</label>
+        <input type="text" id="m-name" placeholder="mis. Butterscotch Latte" />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Kategori</label>
+          <select id="m-cat">
+            <option value="COFFEE">☕ Coffee</option>
+            <option value="TEA">🍵 Tea</option>
+            <option value="MILK">🥛 Milk</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Harga Jual (Rp)</label>
+          <input type="number" id="m-price" placeholder="0" min="0" />
+        </div>
+      </div>
+
+      <div class="section-divider">
+        <span>Bahan &amp; Biaya HPP</span>
+      </div>
+
+      <div id="ingredientList"></div>
+
+      <button class="btn btn-outline" id="addIngredientBtn" style="width:100%;margin-top:.4rem;justify-content:center">
+        <i class="ti ti-plus"></i> Tambah Bahan
+      </button>
+
+      <div class="hpp-summary">
+        <div>
+          <div class="hpp-label">Total HPP</div>
+          <div class="hpp-margin" id="modalMarginInfo">—</div>
+        </div>
+        <div class="hpp-val" id="modalHPP">Rp 0</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="modalCancel">Batal</button>
+      <button class="btn btn-primary" id="modalSave">
+        <i class="ti ti-device-floppy"></i> Simpan
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
